@@ -8,32 +8,21 @@ service cloud.firestore {
 
     function usuarioAdministrador() {
       return usuarioAutenticado()
-        && (
-          emailAdministradorFixo()
-          || get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.tipo == 'admin'
-        );
+        && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.tipo == 'admin';
     }
 
-    function emailAdministradorFixo() {
-      return usuarioAutenticado()
-        && request.auth.token.email == 'gabrielsuliano13@gmail.com';
-    }
 
     match /usuarios/{usuarioId} {
       allow create: if usuarioAutenticado()
         && request.auth.uid == usuarioId
-        && (
-          request.resource.data.tipo == 'usuario'
-          || (request.resource.data.tipo == 'admin' && emailAdministradorFixo())
-        );
+        && request.resource.data.tipo == 'usuario';
       allow get: if usuarioAutenticado()
         && (request.auth.uid == usuarioId || usuarioAdministrador());
       allow list: if usuarioAdministrador();
       allow update: if usuarioAdministrador()
-        && request.resource.data.diff(resource.data).changedKeys().hasOnly(['tipo', 'atualizadoEm'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['tipo', 'atualizadoEm'])
         && request.resource.data.tipo in ['usuario', 'admin']
-        && (request.auth.uid != usuarioId || request.resource.data.tipo == 'admin')
-        && (resource.data.email != 'gabrielsuliano13@gmail.com' || request.resource.data.tipo == 'admin');
+        && (request.auth.uid != usuarioId || request.resource.data.tipo == 'admin');
     }
 
     match /descartes/{descarteId} {

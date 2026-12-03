@@ -77,3 +77,7 @@ Thumbs.db
 *.pptx
 /slide-assets/
 /scripts/
+
+# Saída local dos testes do Firebase
+.firebase/
+*-debug.log
