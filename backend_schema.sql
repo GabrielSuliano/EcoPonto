@@ -74,18 +74,12 @@ CREATE INDEX IF NOT EXISTS idx_descartes_data_iso ON descartes(data_iso DESC);
 CREATE INDEX IF NOT EXISTS idx_ranking_pontos ON ranking(pontos DESC);
 
 -- =====================================================================================
--- ADMINS FIXOS DO SISTEMA
+-- PROVISIONAMENTO DE ADMINISTRADORES
 -- =====================================================================================
--- Inserir somente se ainda nao existirem.
--- Substituir <hash_da_senha> pelo hash bcrypt da senha escolhida.
--- Esses usuarios nao devem ser criados pelo cadastro normal do app.
+-- Provisionar em procedimento separado, fora deste arquivo público.
 
-INSERT INTO usuarios (nome, ano_nascimento, telefone, email, senha_hash, tipo)
-VALUES
-  ('Beatriz Freitas', '2000-01', '00000000000', 'beatriz@app.com', '<hash_da_senha>', 'admin'),
-  ('Samuel Valentim',  '2000-01', '00000000000', 'samuel@app.com',  '<hash_da_senha>', 'admin'),
-  ('Gabriel Suliano',  '2000-01', '00000000000', 'gabriel@app.com', '<hash_da_senha>', 'admin')
-ON CONFLICT (email) DO NOTHING;
+-- Contas administrativas devem ser provisionadas separadamente, com dados próprios.
+-- Nenhuma conta ou hash é distribuído no esquema público.
 
 -- =====================================================================================
 -- DADOS INICIAIS MINIMOS
