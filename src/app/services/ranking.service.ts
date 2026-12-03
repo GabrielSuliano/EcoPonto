@@ -3,18 +3,14 @@ import {
   Firestore,
   addDoc,
   collection,
-  doc,
-  getDoc,
   getDocs,
-  increment,
   orderBy,
   query,
   serverTimestamp,
-  setDoc,
-  updateDoc,
   where
 } from '@angular/fire/firestore';
 import { Usuario } from './usuario.service';
+import { validarDescarteAtomico } from './validar-descarte';
 
 export type StatusRegistro = 'pendente' | 'validado';
 
@@ -63,25 +59,7 @@ export class RankingService {
   }
 
   async validarRegistro(id: string): Promise<boolean> {
-    const registroRef = doc(this.firestore, 'descartes', id);
-    const snapshot = await getDoc(registroRef);
-
-    if (!snapshot.exists()) {
-      return false;
-    }
-
-    const registro = { id: snapshot.id, ...snapshot.data() } as RegistroDescarte;
-    if (registro.status === 'validado') {
-      return false;
-    }
-
-    await updateDoc(registroRef, {
-      status: 'validado',
-      validadoEm: serverTimestamp()
-    });
-
-    await this.adicionarPontos(registro.usuarioId, registro.email, 10);
-    return true;
+    return validarDescarteAtomico(this.firestore, id);
   }
 
   async getRegistrosPendentes(): Promise<RegistroDescarte[]> {
@@ -94,9 +72,9 @@ export class RankingService {
       .sort((a, b) => b.dataISO.localeCompare(a.dataISO));
   }
 
-  async getRegistrosPorUsuario(email: string): Promise<RegistroDescarte[]> {
+  async getRegistrosPorUsuario(uid: string): Promise<RegistroDescarte[]> {
     const snapshot = await getDocs(
-      query(collection(this.firestore, 'descartes'), where('email', '==', email))
+      query(collection(this.firestore, 'descartes'), where('usuarioId', '==', uid))
     );
 
     return snapshot.docs
@@ -112,16 +90,4 @@ export class RankingService {
     } as RankingEntry));
   }
 
-  private async adicionarPontos(uid: string, email: string, pontos: number): Promise<void> {
-    await setDoc(
-      doc(this.firestore, 'ranking', uid),
-      {
-        uid,
-        email,
-        pontos: increment(pontos),
-        atualizadoEm: serverTimestamp()
-      },
-      { merge: true }
-    );
-  }
 }

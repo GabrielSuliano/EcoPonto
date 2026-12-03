@@ -148,3 +148,17 @@ A API auxiliar lê `PORTA_API` (padrão 3002), aceita `npm ci` e `npm start` em 
 Há specs Jasmine/Karma de componentes e testes Android de exemplo. `npm test` chama `ng test`; o script `test` de `eco-api` apenas termina com erro por não haver teste configurado. Esses arquivos não comprovam cobertura de coleta/autorização. Não houve gravação, criação de conta ou implantação de regras nesta revisão.
 
 Projeto acadêmico colaborativo, com integração dependente de configuração/permissões Firebase. Prioridades: testes em emuladores, atomicidade da validação/pontuação, tamanho das fotos e isolamento de configuração. Consulte [LICENSE](LICENSE); a autoria conjunta acima foi preservada.
+
+## Qualidade e controle de acesso
+
+Requer Node.js 24 e Java 21 para testes do emulador:
+
+```bash
+npm ci
+npm run build
+npm run test:unit
+npm run test:toolchain
+npm run test:rules
+```
+
+O cadastro público não atribui administração por e-mail. O histórico consulta por UID e validação/pontuação usa transação. Os testes usam projeto `demo-ecoponto` no Emulator, sem acessar dados reais. Consulte [segurança, provisionamento e limites](docs/SEGURANCA.md). O workflow do GitHub valida build e testes; a implantação de regras no Firebase é uma operação separada.

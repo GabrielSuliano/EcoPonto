@@ -34,10 +34,6 @@ export interface Usuario {
   tipo?: 'usuario' | 'admin';
 }
 
-const EMAILS_ADMINISTRADORES_FIXOS = [
-  'gabrielsuliano13@gmail.com'
-];
-
 const TEMPO_LIMITE_FIREBASE_MS = 12000;
 const TEMPO_LIMITE_INICIALIZACAO_MS = 4000;
 
@@ -59,7 +55,7 @@ export class UsuarioService {
 
   async salvarUsuario(usuario: Usuario): Promise<boolean> {
     const email = usuario.email.trim().toLowerCase();
-    const tipo = EMAILS_ADMINISTRADORES_FIXOS.includes(email) ? 'admin' : 'usuario';
+    const tipo = 'usuario' as const;
 
     try {
       const credencial = await createUserWithEmailAndPassword(this.auth, email, usuario.senha ?? '');
@@ -226,7 +222,7 @@ export class UsuarioService {
     const email = usuario.email.trim().toLowerCase();
     const tipoSalvo = usuario.tipo?.trim().toLowerCase();
     const tipo: 'usuario' | 'admin' =
-      EMAILS_ADMINISTRADORES_FIXOS.includes(email) || tipoSalvo === 'admin'
+      tipoSalvo === 'admin'
         ? 'admin'
         : 'usuario';
 

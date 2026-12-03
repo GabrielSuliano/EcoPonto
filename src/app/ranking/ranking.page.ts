@@ -76,6 +76,6 @@ export class RankingPage implements OnInit {
     const usuario = await this.usuarioService.atualizarUsuarioLogado();
     this.isAdmin = usuario?.tipo?.trim().toLowerCase() === 'admin';
     this.pendentes = this.isAdmin ? await this.rankingService.getRegistrosPendentes() : [];
-    this.meusRegistros = usuario ? await this.rankingService.getRegistrosPorUsuario(usuario.email) : [];
+    this.meusRegistros = usuario?.uid ? await this.rankingService.getRegistrosPorUsuario(usuario.uid) : [];
   }
 }

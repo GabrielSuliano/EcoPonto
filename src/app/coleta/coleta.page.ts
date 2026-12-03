@@ -32,7 +32,7 @@ import { ColetaPontosService, PontoColeta } from '../services/coleta-pontos.serv
 import { RankingService } from '../services/ranking.service';
 import { UsuarioService } from '../services/usuario.service';
 import { environment } from '../../environments/environment';
-import maplibregl from 'maplibre-gl';
+import * as maplibregl from 'maplibre-gl';
 
 const GEOAPIFY_MAP_API_KEY = environment.geoapifyApiKey;
 const GEOAPIFY_STYLE_URL = `https://maps.geoapify.com/v1/styles/osm-bright/style.json?apiKey=${GEOAPIFY_MAP_API_KEY}`;
