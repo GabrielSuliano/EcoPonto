@@ -18,4 +18,5 @@ jobs:
           java-version: '21'
       - run: npm ci
       - run: npm run build
+      - run: npm run test:toolchain
       - run: npm run test:rules

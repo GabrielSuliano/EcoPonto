@@ -12,7 +12,8 @@
     "lint": "ng lint",
     "apk": "npm run apk:desktop",
     "apk:desktop": "ng build && npx cap sync android && cd android && gradlew.bat clean assembleDebug && powershell -NoProfile -ExecutionPolicy Bypass -Command \"$src='app\\build\\outputs\\apk\\debug\\app-debug.apk'; $dest=Join-Path $env:USERPROFILE 'Desktop\\app-debug.apk'; Copy-Item -Path $src -Destination $dest -Force; (Get-Item $dest).LastWriteTime=Get-Date; Write-Host ('APK atualizado em: ' + $dest)\"",
-    "test:rules": "firebase emulators:exec --project demo-ecoponto --only firestore \"node --test tests/firestore.test.mjs\""
+    "test:rules": "firebase emulators:exec --project demo-ecoponto --only firestore \"node --test tests/firestore.test.mjs\"",
+    "test:toolchain": "node --test tests/toolchain.test.mjs"
   },
   "private": true,
   "dependencies": {
@@ -61,7 +62,7 @@
     "eslint-plugin-import": "^2.29.1",
     "eslint-plugin-jsdoc": "^48.2.1",
     "eslint-plugin-prefer-arrow": "1.2.2",
-    "firebase-tools": "^14.27.0",
+    "firebase-tools": "^15.0.0",
     "jasmine-core": "~5.1.0",
     "jasmine-spec-reporter": "~5.0.0",
     "karma": "~6.4.0",
@@ -74,7 +75,9 @@
   "overrides": {
     "esbuild": "0.28.1",
     "webpack-dev-server": "5.2.4",
-    "uuid": "11.1.1"
+    "uuid": "11.1.1",
+    "@grpc/grpc-js": "1.14.7",
+    "tar": "8.1.2"
   },
   "description": "An Ionic project"
 }
