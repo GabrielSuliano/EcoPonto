@@ -156,6 +156,7 @@ Requer Node.js 24 e Java 21 para testes do emulador:
 ```bash
 npm ci
 npm run build
+npm run test:unit
 npm run test:toolchain
 npm run test:rules
 ```

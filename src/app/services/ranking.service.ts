@@ -3,7 +3,6 @@ import {
   Firestore,
   addDoc,
   collection,
-  doc,
   getDocs,
   orderBy,
   query,

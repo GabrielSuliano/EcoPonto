@@ -13,7 +13,8 @@
     "apk": "npm run apk:desktop",
     "apk:desktop": "ng build && npx cap sync android && cd android && gradlew.bat clean assembleDebug && powershell -NoProfile -ExecutionPolicy Bypass -Command \"$src='app\\build\\outputs\\apk\\debug\\app-debug.apk'; $dest=Join-Path $env:USERPROFILE 'Desktop\\app-debug.apk'; Copy-Item -Path $src -Destination $dest -Force; (Get-Item $dest).LastWriteTime=Get-Date; Write-Host ('APK atualizado em: ' + $dest)\"",
     "test:rules": "firebase emulators:exec --project demo-ecoponto --only firestore \"node --test tests/firestore.test.mjs\"",
-    "test:toolchain": "node --test tests/toolchain.test.mjs"
+    "test:toolchain": "node --test tests/toolchain.test.mjs",
+    "test:unit": "ng test --watch=false --browsers=ChromeHeadless"
   },
   "private": true,
   "dependencies": {
@@ -43,7 +44,6 @@
     "zone.js": "~0.15.0"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^20.3.27",
     "@angular-eslint/builder": "^20.0.0",
     "@angular-eslint/eslint-plugin": "^20.0.0",
     "@angular-eslint/eslint-plugin-template": "^20.0.0",
@@ -70,11 +70,11 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
-    "typescript": "~5.9.0"
+    "typescript": "~5.9.0",
+    "@angular/build": "^20.3.27"
   },
   "overrides": {
     "esbuild": "0.28.1",
-    "webpack-dev-server": "5.2.4",
     "uuid": "11.1.1",
     "@grpc/grpc-js": "1.14.7",
     "tar": "8.1.2"
