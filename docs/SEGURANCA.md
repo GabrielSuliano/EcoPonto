@@ -1,19 +1,23 @@
-# Autorização e validação
+# Acesso e configuração do Firebase
 
-O cadastro público cria apenas usuários comuns. O cliente não atribui privilégios por e-mail: o papel administrativo vem do documento persistido no Firestore, protegido pelas regras.
+## Contas administrativas
 
-Para o primeiro administrador, um responsável autorizado deve conferir a identidade e promover o UID no Console Firebase ou em ferramenta administrativa confiável. Nunca conceder privilégios por e-mail informado no cadastro. As contas administrativas já persistidas precisam ser revisadas separadamente; esta alteração não revoga acessos existentes.
+O cadastro público cria usuários comuns. O papel administrativo fica no documento do usuário no Firestore e é protegido pelas regras de acesso.
 
-O histórico individual consulta por UID, conforme a regra de propriedade. A validação de descarte e o incremento do ranking usam uma transação para evitar pontuação duplicada em validações concorrentes e escritas parciais.
+Para configurar o primeiro administrador, um responsável deve confirmar a identidade e promover o UID pelo Console Firebase ou por uma ferramenta administrativa confiável. Contas administrativas criadas em versões anteriores precisam ser revisadas separadamente.
 
-O comando de teste de regras usa apenas o Emulator, com identidades e dados fictícios. Não acessa o projeto Firebase real. As regras versionadas precisam ser implantadas explicitamente e conferidas no projeto proprietário; merge no GitHub não comprova implantação no Firebase.
+## Descartes e ranking
 
-O ranking atual inclui e-mail e pode ser lido por usuários autenticados. Antes de liberar para pessoas reais, definir uma política de identidade pública e migrar dados de exibição. App Check e restrições das chaves devem ser verificados no Console; não são comprovados pelo código do cliente.
+Cada usuário consulta seu histórico pelo UID. A validação de um descarte e o acréscimo dos pontos são feitos na mesma transação, evitando pontuação duplicada em validações concorrentes.
 
-## Dependências verificadas
+O ranking contém e-mail e permite leitura por usuários autenticados. Antes de usar com dados de pessoas reais, defina quais informações devem ser públicas e adapte os documentos existentes. A foto do descarte é gravada como `fotoDataUrl` no próprio documento; considere o limite de tamanho do Firestore.
 
-Angular permanece na linha 20 com patches atualizados. Capacitor core/Android/CLI foram alinhados na linha 8; MapLibre foi atualizado para uma versão corrigida, com importação adaptada e build validado. Firebase Tools usa a linha 15. Os overrides de gRPC e tar removem avisos de alta gravidade nos componentes transitivos; a criação/extração de arquivos consumida pela CLI tem teste de compatibilidade.
+## Regras e testes
 
-O npm audit continua indicando avisos moderados transitivos no ecossistema da ferramenta Firebase. Não se deve interpretar a ausência de alertas altos/críticos na consulta desta revisão como garantia de segurança. APK, câmera, localização e comportamento em dispositivos Android precisam de validação específica antes de distribuir uma nova versão.
+`npm run test:rules` executa os testes com dados fictícios no Firestore Emulator. As regras usadas pelo projeto estão em `firestore.rules`; a publicação delas no Firebase é separada do push para o GitHub.
 
-O build usa `@angular/build`, removendo dependências legadas de Webpack que não eram necessárias ao builder de aplicação. A suíte Angular existente também é executada em ChromeHeadless no CI. A auditoria completa desta revisão registrou 23 avisos moderados e nenhum alto/crítico; o resultado pode mudar quando novos avisos forem publicados.
+Confira no Console as regras publicadas, as restrições das chaves e o App Check. Para distribuir uma nova versão Android, valide também câmera, localização e mapa no dispositivo.
+
+## Dependências
+
+Use `npm ci` para instalar as versões do lockfile e `npm audit` para consultar os alertas atuais. O build usa `@angular/build`. Os testes de regras precisam de Java 21 e os scripts do projeto usam Node.js 24.
